@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ROASTERY CAFE KOMOREBI。自家焙煎コーヒーと手作り焼き菓子を、木漏れ日の差し込む小さなカフェで。">
+  <meta name="theme-color" content="#f5f0e6">
+  <title>ROASTERY CAFE KOMOREBI｜自家焙煎コーヒーと手作り焼き菓子</title>
+  <style>
+    :root {
+      --cream: #f5f0e6;
+      --paper: #fffdf8;
+      --brown: #38291f;
+      --brown-soft: #6e5847;
+      --green: #354b3d;
+      --green-light: #e8ede5;
+      --line: #e5dccd;
+      --gold: #b18a55;
+      --shadow: 0 18px 50px rgba(56, 41, 31, .09);
+      --serif: "Times New Roman", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.8;
+      letter-spacing: .035em;
+      -webkit-font-smoothing: antialiased;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .notice {
+      padding: 7px 12px;
+      background: var(--green);
+      color: #fffdf8;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: .07em;
+    }
+    .site-header {
+      position: relative;
+      z-index: 5;
+      background: rgba(245, 240, 230, .96);
+      border-bottom: 1px solid rgba(56, 41, 31, .08);
+    }
+    .header-inner {
+      width: min(1120px, calc(100% - 36px));
+      min-height: 76px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-main {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .12em;
+    }
+    .brand-sub {
+      margin-top: 5px;
+      color: var(--brown-soft);
+      font-size: 8px;
+      letter-spacing: .22em;
+    }
+    .nav { display: none; }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--green);
+      border-radius: 2px;
+      color: var(--green);
+      font-size: 11px;
+      white-space: nowrap;
+      transition: .25s ease;
+    }
+    .header-cta:hover { background: var(--green); color: white; }
+
+    .hero {
+      width: min(1320px, 100%);
+      margin: 0 auto;
+      padding: 14px 14px 0;
+    }
+    .hero-visual {
+      position: relative;
+      min-height: 510px;
+      height: min(72vh, 700px);
+      overflow: hidden;
+      border-radius: 5px;
+      background: #9b8975;
+    }
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(25, 25, 18, .62), rgba(25, 25, 18, .12) 75%),
+                  linear-gradient(0deg, rgba(25, 25, 18, .18), transparent 45%);
+      pointer-events: none;
+    }
+    .hero-visual img { object-position: center; }
+    .hero-copy {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: clamp(22px, 7vw, 90px);
+      width: min(560px, calc(100% - 44px));
+      transform: translateY(-50%);
+      color: #fffdf8;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(36px, 8vw, 68px);
+      font-weight: 400;
+      line-height: 1.17;
+      letter-spacing: .055em;
+    }
+    .hero h1 span { display: block; font-size: .43em; margin-top: 15px; letter-spacing: .16em; }
+    .hero-description {
+      max-width: 390px;
+      margin: 25px 0 30px;
+      color: rgba(255, 253, 248, .9);
+      font-size: 13px;
+      line-height: 2.1;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255,255,255,.7);
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+    .text-link::after { content: "→"; font-size: 16px; transition: transform .2s; }
+    .text-link:hover::after { transform: translateX(5px); }
+
+    .section { padding: 88px 20px; }
+    .section-inner { width: min(1020px, 100%); margin: auto; }
+    .section-heading { margin: 0 0 38px; text-align: center; }
+    .section-kicker {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 12px;
+      font-style: italic;
+      letter-spacing: .16em;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(27px, 5vw, 38px);
+      font-weight: 400;
+      letter-spacing: .12em;
+    }
+    .section-heading p {
+      margin: 14px 0 0;
+      color: var(--brown-soft);
+      font-size: 12px;
+    }
+
+    .concept {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+    .concept-image {
+      height: 290px;
+      overflow: hidden;
+      border-radius: 3px;
+      box-shadow: var(--shadow);
+    }
+    .concept-image img { object-position: center; }
+    .concept-copy { padding: 5px 2px; }
+    .concept-copy .small-label {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: .18em;
+    }
+    .concept-copy h3 {
+      margin: 12px 0 17px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.65;
+      letter-spacing: .08em;
+    }
+    .concept-copy p { margin: 0; color: var(--brown-soft); font-size: 13px; line-height: 2.15; }
+
+    .menu-section { background: var(--paper); }
+    .menu-grid { display: grid; gap: 22px; }
+    .menu-card {
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(56, 41, 31, .07);
+      border-radius: 4px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .menu-photo { height: 225px; overflow: hidden; background: #e6ded1; }
+    .menu-photo img { transition: transform .5s ease; }
+    .menu-card:hover .menu-photo img { transform: scale(1.04); }
+    .menu-content { padding: 20px 20px 22px; }
+    .menu-number {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: .17em;
+    }
+    .menu-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 7px 0 9px;
+    }
+    .menu-title-row h3 { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 500; }
+    .price { color: var(--green); font-size: 13px; white-space: nowrap; font-weight: 600; }
+    .menu-content p { margin: 0; color: var(--brown-soft); font-size: 12px; line-height: 1.95; }
+
+    .message-band {
+      padding: 55px 20px;
+      background: var(--green);
+      color: #fffdf8;
+      text-align: center;
+    }
+    .message-band p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(20px, 4vw, 28px);
+      line-height: 1.7;
+      letter-spacing: .1em;
+    }
+    .message-band span {
+      display: block;
+      margin-top: 12px;
+      color: rgba(255,253,248,.7);
+      font-size: 10px;
+      letter-spacing: .2em;
+    }
+
+    .info-layout { display: grid; gap: 30px; }
+    .info-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .info-table tr { border-bottom: 1px solid var(--line); }
+    .info-table th, .info-table td { padding: 14px 8px; text-align: left; vertical-align: top; }
+    .info-table th { width: 92px; color: var(--green); font-weight: 600; }
+    .info-table td { color: var(--brown-soft); }
+    .access-note {
+      margin-top: 18px;
+      padding: 18px;
+      background: var(--green-light);
+      border-radius: 3px;
+      color: var(--green);
+      font-size: 11px;
+      line-height: 2;
+    }
+    .info-side {
+      min-height: 230px;
+      padding: 28px 23px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #e9e1d4;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .info-side .brand-main { font-size: 21px; }
+    .info-side p { color: var(--brown-soft); font-size: 11px; line-height: 2; }
+    .info-side .hours { margin: 12px 0 0; color: var(--green); font-family: var(--serif); font-size: 20px; }
+
+    .contact-section { padding-top: 65px; padding-bottom: 75px; background: var(--paper); }
+    .contact-buttons { display: flex; flex-direction: column; gap: 12px; width: min(440px, 100%); margin: 30px auto 0; }
+    .button {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 20px;
+      border: 1px solid var(--green);
+      border-radius: 2px;
+      background: var(--green);
+      color: white;
+      font-size: 12px;
+      letter-spacing: .1em;
+      transition: .2s ease;
+    }
+    .button:hover { background: transparent; color: var(--green); }
+    .button.secondary { background: transparent; color: var(--green); }
+    .button.secondary:hover { background: var(--green); color: white; }
+    .contact-caution { margin: 18px 0 0; color: #88796a; text-align: center; font-size: 10px; }
+
+    footer { padding: 28px 20px; background: var(--brown); color: #e9e1d4; text-align: center; }
+    footer .brand-main { font-size: 15px; }
+    footer p { margin: 9px 0 0; color: rgba(233,225,212,.65); font-size: 9px; letter-spacing: .12em; }
+
+    @media (min-width: 700px) {
+      .notice { font-size: 11px; padding: 8px 15px; }
+      .header-inner { min-height: 88px; }
+      .brand-main { font-size: 20px; }
+      .brand-sub { font-size: 9px; }
+      .nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 34px); margin-left: auto; margin-right: 15px; }
+      .nav a { color: var(--brown-soft); font-size: 11px; transition: color .2s; }
+      .nav a:hover { color: var(--green); }
+      .header-cta { min-height: 42px; padding: 0 19px; }
+      .hero { padding: 20px 20px 0; }
+      .hero-visual { min-height: 580px; border-radius: 7px; }
+      .section { padding: 110px 28px; }
+      .concept { grid-template-columns: 1.05fr .95fr; gap: 70px; }
+      .concept-image { height: 430px; }
+      .concept-copy { padding: 20px 0; }
+      .concept-copy h3 { font-size: 30px; }
+      .concept-copy p { font-size: 13px; }
+      .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .menu-photo { height: 240px; }
+      .menu-content { padding: 22px 20px 25px; }
+      .info-layout { grid-template-columns: 1.1fr .9fr; gap: 65px; align-items: stretch; }
+      .info-side { min-height: 100%; }
+      .contact-buttons { flex-direction: row; width: min(520px, 100%); }
+      .contact-buttons .button { flex: 1; }
+    }
+    @media (min-width: 1000px) {
+      .hero-visual { height: 690px; }
+      .menu-photo { height: 270px; }
+    }
+    @media (max-width: 380px) {
+      .header-inner { width: calc(100% - 24px); gap: 8px; }
+      .brand-main { font-size: 14px; letter-spacing: .09em; }
+      .brand-sub { font-size: 7px; }
+      .header-cta { padding: 0 10px; font-size: 10px; }
+      .hero { padding: 10px 10px 0; }
+      .hero-visual { min-height: 480px; }
+      .hero h1 { font-size: 34px; }
+      .section { padding: 70px 16px; }
+      .menu-title-row h3 { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice">※こちらはNOVALIS WEB STUDIOの制作サンプル（架空店舗）です</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="ROASTERY CAFE KOMOREBI トップ">
+        <span class="brand-main">ROASTERY CAFE</span>
+        <span class="brand-sub">K O M O R E B I</span>
+      </a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="#concept">CONCEPT</a>
+        <a href="#menu">MENU</a>
+        <a href="#access">ACCESS</a>
+      </nav>
+      <a class="header-cta" href="#contact">お問い合わせ</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="メインビジュアル">
+      <div class="hero-visual">
+        <img src="hero.jpg" alt="木の温もりを感じる落ち着いたカフェの店内">
+        <div class="hero-copy">
+          <p class="eyebrow">A little pause in your day</p>
+          <h1>日々に、<br>ひと息の余白を。<span>ROASTERY CAFE KOMOREBI</span></h1>
+          <p class="hero-description">丁寧に焙煎したコーヒーと、毎日お店で焼き上げるお菓子。木漏れ日のような、やさしい時間をお届けします。</p>
+          <a class="text-link" href="#concept">DISCOVER OUR STORY</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="concept">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-kicker">Our Philosophy</span>
+          <h2>CONCEPT</h2>
+          <p>一杯のコーヒーから、心ほどけるひとときを。</p>
+        </div>
+        <div class="concept">
+          <div class="concept-image">
+            <img src="sub1.jpg" alt="丁寧に淹れた自家焙煎コーヒー" loading="lazy">
+          </div>
+          <div class="concept-copy">
+            <span class="small-label">FRESHLY ROASTED & HANDMADE</span>
+            <h3>豆の個性を、<br>一杯の楽しみに。</h3>
+            <p>産地や季節によって表情を変えるコーヒー豆。その持ち味を引き出せるよう、少量ずつ丁寧に自家焙煎しています。合わせる焼き菓子も、素材選びから店内で。いつもの一日が少しだけ豊かになる、そんな場所を目指しています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-kicker">From Our Kitchen</span>
+          <h2>おすすめメニュー</h2>
+          <p>コーヒーと一緒に味わってほしい、定番の三品。</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-photo"><img src="sub1.jpg" alt="香り豊かなハンドドリップコーヒー" loading="lazy"></div>
+            <div class="menu-content">
+              <span class="menu-number">01 / COFFEE</span>
+              <div class="menu-title-row"><h3>本日のハンドドリップ</h3><span class="price">¥580</span></div>
+              <p>その日のおすすめ豆を一杯ずつ丁寧に。豊かな香りと、すっきりとした余韻をお楽しみください。</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-photo"><img src="sub2.jpg" alt="手作りの濃厚ガトーショコラ" loading="lazy"></div>
+            <div class="menu-content">
+              <span class="menu-number">02 / SWEETS</span>
+              <div class="menu-title-row"><h3>濃厚ガトーショコラ</h3><span class="price">¥620</span></div>
+              <p>カカオの深い風味をぎゅっと閉じ込めた、しっとり食感。甘さ控えめのクリームを添えて。</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-photo"><img src="sub3.jpg" alt="焼きたての季節の焼き菓子" loading="lazy"></div>
+            <div class="menu-content">
+              <span class="menu-number">03 / BAKED</span>
+              <div class="menu-title-row"><h3>季節の焼き菓子プレート</h3><span class="price">¥680</span></div>
+              <p>旬の素材を使った小さな焼き菓子を盛り合わせに。訪れるたびに違う味に出会えます。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="message-band">
+      <p>香ばしい一杯と、<br>ゆっくり流れる時間を。</p>
+      <span>TAKE A MOMENT FOR YOURSELF</span>
+    </section>
+
+    <section class="section" id="access">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-kicker">Find Us</span>
+          <h2>SHOP INFORMATION</h2>
+          <p>お店のご案内</p>
+        </div>
+        <div class="info-layout">
+          <div>
+            <table class="info-table">
+              <tbody>
+                <tr><th>店名</th><td>ROASTERY CAFE KOMOREBI</td></tr>
+                <tr><th>営業時間</th><td>10:00〜18:00（L.O. 17:30）</td></tr>
+                <tr><th>定休日</th><td>毎週火曜日・第2水曜日</td></tr>
+                <tr><th>住所</th><td>〒730-0000<br>広島県広島市〇〇区〇〇 1-2-3</td></tr>
+                <tr><th>アクセス</th><td>〇〇駅から徒歩約7分<br>近隣にコインパーキングあり</td></tr>
+              </tbody>
+            </table>
+            <div class="access-note">※店舗情報・住所・営業時間は架空のサンプルです。実在の店舗情報ではありません。</div>
+          </div>
+          <aside class="info-side">
+            <span class="brand-main">ROASTERY CAFE</span>
+            <span class="brand-sub">K O M O R E B I</span>
+            <p>自家焙煎コーヒーと手作り焼き菓子の小さなカフェ。<br>日常の途中に、どうぞお立ち寄りください。</p>
+            <div class="hours">10:00 — 18:00</div>
+            <p>定休日：毎週火曜日・第2水曜日</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-kicker">Stay Connected</span>
+          <h2>COME & SAY HELLO</h2>
+          <p>最新のお知らせやご予約については、こちらから。</p>
+        </div>
+        <div class="contact-buttons">
+          <a class="button" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagramを見る <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="mailto:hello@example.com?subject=KOMOREBI%E3%81%B8%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">ご予約・お問い合わせ <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="contact-caution">※SNS・メールアドレスは動作イメージ用のサンプルです。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand-main">ROASTERY CAFE KOMOREBI</div>
+    <p>© 2026 ROASTERY CAFE KOMOREBI. SAMPLE SITE BY NOVALIS WEB STUDIO.</p>
+  </footer>
+</body>
+</html>
